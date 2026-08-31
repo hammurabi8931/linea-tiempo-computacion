@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Línea del Tiempo: Historia de la Computación</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: var(--accent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .container {
+      padding: 10px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+
+    .container::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      right: -8px;
+      background-color: var(--bg-color);
+      border: 4px solid var(--accent);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .left { left: 0; }
+    .right { left: 50%; }
+
+    .right::after { left: -8px; }
+
+    .container:hover::after {
+      transform: scale(1.3);
+      background-color: var(--accent);
+    }
+
+    .content {
+      padding: 20px;
+      background-color: var(--card-bg);
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      transition: transform 0.2s ease;
+    }
+
+    .content:hover {
+      transform: translateY(-3px);
+    }
+
+    .year {
+      font-weight: bold;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .title {
+      margin: 5px 0;
+      font-size: 1.2rem;
+    }
+
+    .details {
+      display: none;
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      border-top: 1px solid #334155;
+      padding-top: 10px;
+    }
+
+    .container.active .details {
+      display: block;
+    }
+
+    @media screen and (max-width: 600px) {
+      .timeline::after { left: 31px; }
+      .container { width: 100%; padding-left: 70px; padding-right: 25px; }
+      .container::after { left: 21px; }
+      .right { left: 0%; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Historia de la Computación</h1>
+  <p class="subtitle">Haz clic en cualquier hito para ver más detalles</p>
+
+  <div class="timeline" id="timeline"></div>
+
+  <script>
+    const events = [
+      { year: "1837", title: "Máquina Analítica", desc: "Charles Babbage diseña el primer ordenador mecánico programable. Ada Lovelace escribe el primer algoritmo para esta máquina." },
+      { year: "1943", title: "ENIAC", desc: "Se construye una de las primeras computadoras electrónicas de propósito general, capaz de resolver una gran clase de problemas numéricos." },
+      { year: "1971", title: "Intel 4004", desc: "Llega el primer microprocesador del mundo en un solo chip, dando inicio a la era de la microinformática." },
+      { year: "1981", title: "IBM PC", desc: "IBM lanza su computador personal, estandarizando la arquitectura del PC e impulsando la adopción masiva." },
+      { year: "1991", title: "World Wide Web", desc: "Tim Berners-Lee publica la WWW de acceso público, cambiando para siempre el acceso a la información global." },
+      { year: "2007", title: "Revolución Móvil", desc: "El lanzamiento de los smartphones modernos transforma las computadoras en dispositivos portátiles de uso diario continuo." }
+    ];
+
+    const timelineContainer = document.getElementById('timeline');
+
+    events.forEach((item, index) => {
+      const container = document.createElement('div');
+      container.classList.add('container', index % 2 === 0 ? 'left' : 'right');
+
+      container.innerHTML = `
+        <div class="content">
+          <span class="year">${item.year}</span>
+          <h3 class="title">${item.title}</h3>
+          <div class="details">${item.desc}</div>
+        </div>
+      `;
+
+      container.addEventListener('click', () => {
+        container.classList.toggle('active');
+      });
+
+      timelineContainer.appendChild(container);
+    });
+  </script>
+</body>
+</html>
